@@ -48,6 +48,9 @@ ament_target_dependencies(color_finder rclcpp sensor_msgs)
 add_executable(heading_reader src/heading_reader.cpp)
 ament_target_dependencies(heading_reader rclcpp nav_msgs)
 
+add_executable(heading_pid src/heading_pid.cpp)
+ament_target_dependencies(heading_pid rclcpp nav_msgs geometry_msgs)
+
 install(TARGETS
   battery
   battery_monitor
@@ -58,6 +61,7 @@ install(TARGETS
   camera_reader
   color_finder
   heading_reader
+  heading_pid
   DESTINATION lib/${PROJECT_NAME})
 
 install(DIRECTORY launch config urdf worlds maps
