@@ -9,7 +9,7 @@ A camera on the robot is used to read images and find colors.
 - Simulates the robot and a room in Gazebo (`urdf/robot.urdf`, `worlds/room.sdf`)
 - Builds a map with SLAM Toolbox and navigates with Nav2 (`config/`, `maps/`)
 - Patrols a list of goals with a shell script (`scripts/patrol.sh`)
-- C++ nodes in `src/`: pose reader, go-to-goal, circle driver, battery monitor, camera reader, color finder
+- C++ nodes in `src/`: pose reader, go-to-goal, circle driver, battery monitor, camera reader, color finder, heading reader, heading PID controller
 
 ## Requirements
 
@@ -32,7 +32,16 @@ In a second terminal, start the patrol:
 
     bash src/my_robot/scripts/patrol.sh
 
+## Heading controller
+
+`heading_pid` turns the robot to a target heading with a P controller. The gain and the target are ROS parameters:
+
+    ros2 run my_robot heading_pid --ros-args -p kp:=3.0 -p target_deg:=90.0
+
+I tested Kp = 1, 3 and 8. Notes: [docs/control_note.md](docs/control_note.md)
+
+![Kp comparison](docs/kp_plot.png)
+
 ## Status
 
-Work in progress. I am learning robotics step by step; next steps are a C++ PID controller for heading control and a demo GIF.
-
+Work in progress. I am learning robotics step by step. Done: P control for heading. Next: add I and D to the node, and a demo GIF of the patrol.
