@@ -51,6 +51,12 @@ ament_target_dependencies(heading_reader rclcpp nav_msgs)
 add_executable(heading_pid src/heading_pid.cpp)
 ament_target_dependencies(heading_pid rclcpp nav_msgs geometry_msgs)
 
+add_executable(hello_node src/hello_node.cpp)
+ament_target_dependencies(hello_node rclcpp std_msgs)
+
+add_executable(listener_node src/listener_node.cpp)
+ament_target_dependencies(listener_node rclcpp std_msgs)
+
 install(TARGETS
   battery
   battery_monitor
@@ -62,6 +68,8 @@ install(TARGETS
   color_finder
   heading_reader
   heading_pid
+  hello_node
+  listener_node
   DESTINATION lib/${PROJECT_NAME})
 
 install(DIRECTORY launch config urdf worlds maps
