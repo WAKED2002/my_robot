@@ -5,7 +5,7 @@
 - [x] The heading controller works with parameters
 - [x] I can explain P, I and D in my own words
 - [x] Vectors, rotation and dot product are done in C++
-- [ ] The patrol GIF is in the README (Sat 12 Dec)
+- [ ] The patrol GIF is in the README (moved to Month 2, with the demo video)
 
 # Risks
 
