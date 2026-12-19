@@ -18,7 +18,7 @@ int main(int argc, char * argv[]) {
                     int g = msg->data[i + 1];
                     int b = msg->data[i + 2];
 
-                    if (b > r + 50 && b > g + 50) {
+                    if (b > r + 25 && b > g + 10) {
                         count = count + 1;
                         sum_x = sum_x + x;
                     }
