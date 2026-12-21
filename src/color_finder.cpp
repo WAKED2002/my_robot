@@ -1,6 +1,12 @@
 #include "rclcpp/rclcpp.hpp"
 #include "sensor_msgs/msg/image.hpp"
 
+
+double pixelToAngleDeg(double x) {
+    return (160 - x) / 160 * 34.38;
+}
+
+
 int main(int argc, char * argv[]) {
     rclcpp::init(argc, argv);
     auto node = std::make_shared<rclcpp::Node>("color_finder");
@@ -39,7 +45,7 @@ int main(int argc, char * argv[]) {
             }
 
             RCLCPP_INFO(node->get_logger(),
-                "blue box: %d pixels, x=%.0f -> %s", count, center_x, where);
+                "blue box: %d pixels, x=%.0f -> %s, angle=%.1f deg", count, center_x, where, pixelToAngleDeg(center_x));
         });
 
     rclcpp::spin(node);
