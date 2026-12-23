@@ -14,6 +14,7 @@ int main(int argc, char * argv[]) {
     rclcpp::init(argc, argv);
     auto node = std::make_shared<rclcpp::Node>("box_follower");
     auto cmd_pub = node->create_publisher<geometry_msgs::msg::Twist>("/cmd_vel", 10);
+    node->declare_parameter<double>("kp", 1.0);
 
     auto subscriber = node->create_subscription<sensor_msgs::msg::Image>(
         "/image_raw", 10,
@@ -45,7 +46,7 @@ int main(int argc, char * argv[]) {
             float center_x = (float)sum_x / count;
             double angle_rad = pixelToAngleDeg(center_x) * M_PI / 180.0;
             geometry_msgs::msg::Twist cmd;
-            cmd.angular.z = std::clamp(1.0 * angle_rad, -0.5, 0.5);
+            cmd.angular.z = std::clamp(node->get_parameter("kp").as_double() * angle_rad, -0.5, 0.5);
             cmd_pub->publish(cmd);
             const char * where = "CENTER";
             if (center_x < msg->width / 3.0) {
