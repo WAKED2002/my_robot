@@ -44,6 +44,8 @@ ament_target_dependencies(camera_reader rclcpp sensor_msgs)
 
 add_executable(color_finder src/color_finder.cpp)
 ament_target_dependencies(color_finder rclcpp sensor_msgs)
+add_executable(box_follower src/box_follower.cpp)
+ament_target_dependencies(box_follower rclcpp sensor_msgs geometry_msgs)
 
 add_executable(heading_reader src/heading_reader.cpp)
 ament_target_dependencies(heading_reader rclcpp nav_msgs)
@@ -66,6 +68,7 @@ install(TARGETS
   robot_go_to_goal
   camera_reader
   color_finder
+  box_follower
   heading_reader
   heading_pid
   hello_node
