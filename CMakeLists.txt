@@ -46,6 +46,8 @@ add_executable(color_finder src/color_finder.cpp)
 ament_target_dependencies(color_finder rclcpp sensor_msgs)
 add_executable(box_follower src/box_follower.cpp)
 ament_target_dependencies(box_follower rclcpp sensor_msgs geometry_msgs)
+add_executable(test_find_blue src/test_find_blue.cpp)
+ament_target_dependencies(test_find_blue sensor_msgs)
 
 add_executable(heading_reader src/heading_reader.cpp)
 ament_target_dependencies(heading_reader rclcpp nav_msgs)
